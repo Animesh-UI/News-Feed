@@ -1,0 +1,220 @@
+/* ---------------- BASE ---------------- */
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #eef2f7, #f8fafc);
+    transition: 0.3s;
+}
+
+.dark {
+    background: #0f172a;
+    color: #e5e7eb;
+}
+
+/* ---------------- LAYOUT ---------------- */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* ---------------- FORM ---------------- */
+.form {
+    margin: 20px 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+input, select {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    outline: none;
+    transition: 0.2s;
+}
+
+input:focus, select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 5px rgba(37, 99, 235, 0.3);
+}
+
+/* ---------------- BUTTONS ---------------- */
+button {
+    padding: 10px 16px;
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* ---------------- GRID ---------------- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+}
+
+/* ---------------- CARD ---------------- */
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+    transition: 0.3s;
+    position: relative;
+}
+
+.dark .card {
+    background: #1e293b;
+}
+
+.card:hover {
+    transform: translateY(-6px) scale(1.01);
+}
+
+/* ---------------- HERO ---------------- */
+.hero {
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    color: white;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.hero a {
+    color: white;
+    font-weight: bold;
+}
+
+/* ---------------- TEXT ---------------- */
+.summary {
+    color: #6b7280;
+    line-height: 1.5;
+}
+
+.dark .summary {
+    color: #cbd5f5;
+}
+
+/* ---------------- BADGES ---------------- */
+.badges {
+    margin: 10px 0;
+}
+
+.badge {
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    margin-right: 6px;
+    font-weight: 500;
+}
+
+/* Sentiment */
+.positive { background: #dcfce7; color: #166534; }
+.negative { background: #fee2e2; color: #991b1b; }
+.neutral { background: #e5e7eb; }
+
+/* Others */
+.fake { background: #fef3c7; }
+.time { background: #dbeafe; }
+.topic { background: #ede9fe; }
+.credibility { background: #d1fae5; }
+
+/* ---------------- ACTIONS ---------------- */
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.read-btn {
+    text-decoration: none;
+    color: #2563eb;
+    font-weight: bold;
+}
+
+.bookmark-btn {
+    background: #facc15;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* ---------------- STATS ---------------- */
+.stats {
+    display: flex;
+    justify-content: space-around;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.dark .stats {
+    background: #1e293b;
+}
+
+/* ---------------- INSIGHT ---------------- */
+.insight {
+    background: #eef2ff;
+    padding: 15px;
+    border-left: 5px solid #4f46e5;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+
+.dark .insight {
+    background: #1e293b;
+}
+
+/* ---------------- BOOKMARKS ---------------- */
+.bookmarks {
+    margin-top: 30px;
+    padding: 15px;
+    background: #fff7ed;
+    border-radius: 12px;
+}
+
+.dark .bookmarks {
+    background: #1e293b;
+}
+
+/* ---------------- LOADER ---------------- */
+.loader {
+    border: 5px solid #e5e7eb;
+    border-top: 5px solid #2563eb;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* ---------------- EMPTY ---------------- */
+.empty {
+    text-align: center;
+    color: gray;
+    margin-top: 20px;
+}

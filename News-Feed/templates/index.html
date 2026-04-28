@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI News Feed</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <h1>🧠 AI News Feed</h1>
+        <button onclick="toggleTheme()">🌙</button>
+    </div>
+
+    <!-- FILTER FORM -->
+    <form method="POST" class="form">
+
+        <select name="category">
+            <option value="technology">Technology</option>
+            <option value="business">Business</option>
+            <option value="sports">Sports</option>
+            <option value="health">Health</option>
+            <option value="science">Science</option>
+        </select>
+
+        <input type="text" name="keyword" placeholder="🔍 Search keyword...">
+
+        <!-- NEW FILTERS -->
+        <select name="sort_by">
+            <option value="rank">Best Match</option>
+            <option value="sentiment">Most Positive</option>
+            <option value="read_time">Quick Reads</option>
+        </select>
+
+        <select name="credibility_filter">
+            <option value="all">All Sources</option>
+            <option value="high">Trusted Only</option>
+        </select>
+
+        <select name="time_filter">
+            <option value="all">All Time</option>
+            <option value="recent">Last 24h</option>
+        </select>
+
+        <button type="submit">Generate</button>
+    </form>
+
+    <!-- LOADER -->
+    <div id="loader" class="loader" style="display:none;"></div>
+
+    <hr>
+
+    <!-- STATS DASHBOARD -->
+    {% if stats %}
+    <div class="stats">
+        <div>Total Articles: {{ stats.total }}</div>
+        <div>Avg Sentiment: {{ stats.avg_sentiment }}</div>
+        <div>Trusted Sources: {{ stats.trusted }}</div>
+    </div>
+    {% endif %}
+
+    <!-- AI INSIGHT -->
+    {% if summary %}
+    <div class="insight">
+        <h3>🧠 AI Insight</h3>
+        <p>{{ summary }}</p>
+    </div>
+    {% endif %}
+
+    <!-- TOP STORY -->
+    {% if top %}
+    <div class="hero">
+        <h2>🔥 Top Story</h2>
+        <h3>{{ top.title }}</h3>
+        <p>{{ top.summary }}</p>
+        <a href="{{ top.url }}" target="_blank">Read Full Article →</a>
+    </div>
+    {% endif %}
+
+    <!-- NEWS GRID -->
+    {% if news %}
+    <div class="grid">
+        {% for article in news %}
+        <div class="card">
+
+            <h3>{{ article.title }}</h3>
+            <p class="summary">{{ article.summary }}</p>
+
+            <!-- BADGES -->
+            <div class="badges">
+                <span class="badge sentiment 
+                    {% if article.sentiment > 0 %}positive
+                    {% elif article.sentiment < 0 %}negative
+                    {% else %}neutral{% endif %}">
+                    📊 {{ article.sentiment }}
+                </span>
+
+                <span class="badge fake">⚠️ {{ article.fake }}</span>
+                <span class="badge time">⏱️ {{ article.read_time }} min</span>
+            </div>
+
+            <div class="badges">
+                <span class="badge topic">🔥 {{ article.topic }}</span>
+                <span class="badge credibility">
+                    🛡️ {{ "High" if article.credibility else "Low" }}
+                </span>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="actions">
+                <a href="{{ article.url }}" target="_blank" class="read-btn">
+                    Read →
+                </a>
+
+                <!-- BOOKMARK -->
+                <form action="/bookmark" method="POST">
+                    <input type="hidden" name="title" value="{{ article.title }}">
+                    <input type="hidden" name="url" value="{{ article.url }}">
+                    <button type="submit" class="bookmark-btn">⭐</button>
+                </form>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <p class="empty">No news found. Try another filter.</p>
+    {% endif %}
+
+    <!-- BOOKMARK SECTION -->
+    {% if bookmarks %}
+    <div class="bookmarks">
+        <h3>⭐ Saved Articles</h3>
+        {% for b in bookmarks %}
+            <p><a href="{{ b.url }}" target="_blank">{{ b.title }}</a></p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+</div>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+}
+
+// Loader
+document.querySelector("form").addEventListener("submit", function() {
+    document.getElementById("loader").style.display = "block";
+});
+</script>
+
+</body>
+</html>
